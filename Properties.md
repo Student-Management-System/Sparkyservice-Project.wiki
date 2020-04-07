@@ -83,12 +83,14 @@ recovery.password = password
 In this section, it is possible to define routing paths. Define a new route entry by appending the prefix with the desired path: `zuul.routing.newpath.url=http://example.com`.
 
 Through this, all connections from "thisproject.com/newpath" will be redirected to "example.com". This only works with a working protection setting.
-The protections setting defines a set of users which are allowed to access a configured path. By appending the keyword `protectedBy` followed by a comma seperated user list:
+The protections setting defines a set of users which are allowed to access a configured path. By appending the keyword `protectedBy` followed by a comma separated user list:
 
 ```
 zuul.routes.stmgmt.protectedBy = test@MEMORY, test1@LDAP
 ```
 Note: The realm of the user behind the "@" symbol must be provided. 
+
+A user gets access to this path if he is authenticated with a JWT token described [here](Authentication-Process.md)
 
 Supported options are:
 - `none`

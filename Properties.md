@@ -53,11 +53,11 @@ ldap.user.dn.pattern = uid={0}
 
 # JWT - OPTIONAL/MANDATORY
 jwt.secret = k3l2j4ljsy89/()213kjlA?#DAS"§31fdskj23&$%$(jkdasjldkj329)))jdskajf
-jwt.token.header = Authorization
-jwt.token.prefix = Bearer
-jwt.token.type = JWT
-jwt.token.issuer = sparkyservice-api
-jwt.token.audience = sparkyservice-app
+jwt.header = Authorization
+jwt.prefix = Bearer
+jwt.type = JWT
+jwt.issuer = sparkyservice-api
+jwt.audience = sparkyservice-app
 
 # inMemory - OPTIONAL
 recovery.enabled = true
@@ -66,20 +66,40 @@ recovery.password = password
 ```
 
 ### Spring Datasource
-- `spring.datasource.driver-class-name`: This application supports MySQL / MariaDB and Postgresql Drivers
+| Property | Description | Status | Default Value
+| --- | --- | --- | --- |
+| spring.datasource.* | Database settings | Mandatory unless `jpa.hibernate.ddl-auto` is removed | \
+| spring.datasource.driver-class-name | Defines the driver class which is used* | | \ 
+
+
+*Supported Driver classes: `org.postgresql.Driver` and `org.mariadb.jdbc.Driver` 
+
+*Supported Dialects: `org.hibernate.dialect.PostgreSQLDialect` and `org.hibernate.dialect.MariaDBDialect
 
 ### inMemory
-- `recovery.enabled`: Only a single memory user at a time is supported. It can't be edited through the application have have full access to every controller.
+| Property | Description | Status | Default Value
+| --- | --- | --- | --- |
+| recovery.enabled | Only a single memory user at a time is supported. | Boolean - Optional | false |
+
 
 ### LDAP
-- `ldap.ad`: Describes the LDAP implementation. Set it to "true" when the configured LDAP server is an Active Directory. Default value is `false`
-- `ldap.urls`: Is Mandatory
-- `ldap.domain`: Only used when `ldap.ad` is true
-- `ldap.username` and `ldap.password`: Currently not used for `ldap.ad = true`
-- `ldap.user.dn.pattern`: Is complete optional
-- `ldap.base.dn`: Not used when ldap.ad is true. 
+| Property | Description | Status | Default Value
+| --- | --- | --- | --- |
+| ldap.ad | Describes the underlying LDAP implementation. It should be true when Windows Active Directories are used | Optional | false |
+| lda.urls | LDAP URL | Mandatory when LDAP enabled | \ |
+| ldap.domain | LDAP full domain | Only used when ldap.ad is true | \ |
+| ldap.username | Currently not used with AD | Optional | \ |
+| ldap.password | Currently not used with AD | Optional | \ |
+| ldap.user.dn.pattern | LDAP search pattern | Optional | \ |
+| ldap.base.dn | | Mandatory when ldap.ad is false | \ |
+
 
 ### Zuul Routing
+| Property | Description | Status | Default Value
+| --- | --- | --- | --- |
+| zuul.routes.CUSTOMROUTE.url | Defines a new route. /customroute is route to the given value | Optional | \ |   
+| zuu.routes.CUSTOMROUTE.protectedBy | User list which are allowed to access the given path | Mandatory if url is set | \ |
+
 In this section, it is possible to define routing paths. Define a new route entry by appending the prefix with the desired path: `zuul.routing.newpath.url=http://example.com`.
 
 Through this, all connections from "thisproject.com/newpath" will be redirected to "example.com". This only works with a working protection setting.
@@ -98,4 +118,7 @@ Supported options are:
 - Or just an empty setting. 
 
 ### JWT
-- `jwt.token.issuer` and `jwt.token.audience` are optional
+| Property | Description | Status | Default Value
+| --- | --- | --- | --- |
+| jwt.issuer | Arbitrary information about the token issuer | Optional | Empty |
+| jwt.audience | Arbitrary information about the token issuer | Optional  | Empty |

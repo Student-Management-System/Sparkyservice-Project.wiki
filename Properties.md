@@ -99,7 +99,7 @@ recovery.password = password
 | Property | Description | Status | Default Value
 | --- | --- | --- | --- |
 | zuul.routes._CUSTOMROUTE_.url | Defines a new route. `/customroute` is route to the given value | Optional | \ |   
-| zuu.routes._CUSTOMROUTE_.protectedBy | User list which are allowed to access the given path (here: `/customroute/** | Mandatory when URL is set | \ |
+| zuu.routes._CUSTOMROUTE_.protectedBy | User list which are allowed to access the given path (here: `/customroute/**`) | Mandatory when URL is set | \ |
 
 In this section, it is possible to define routing paths. Define a new route entry by appending the prefix with the desired path: `zuul.routing.newpath.url=http://example.com`.
 

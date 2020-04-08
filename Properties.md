@@ -51,7 +51,7 @@ ldap.username = cn=read-only-admin,dc=example,dc=com
 ldap.password = password
 ldap.user.dn.pattern = uid={0}
 
-# JWT - OPTIONAL/MANDATORY
+# JWT - MANDATORY
 jwt.secret = k3l2j4ljsy89/()213kjlA?#DAS"§31fdskj23&$%$(jkdasjldkj329)))jdskajf
 jwt.header = Authorization
 jwt.prefix = Bearer
@@ -80,7 +80,8 @@ recovery.password = password
 | Property | Description | Status | Default Value
 | --- | --- | --- | --- |
 | recovery.enabled | Only a single memory user at a time is supported. | Boolean - Optional | false |
-
+| recovery.user | Username which will be in a `MEMORY` realm | Optional | user |
+| recovery.password | Password used for authentication | Mandatory when enabled | \ |
 
 ### LDAP
 | Property | Description | Status | Default Value
@@ -98,7 +99,7 @@ recovery.password = password
 | Property | Description | Status | Default Value
 | --- | --- | --- | --- |
 | zuul.routes.CUSTOMROUTE.url | Defines a new route. /customroute is route to the given value | Optional | \ |   
-| zuu.routes.CUSTOMROUTE.protectedBy | User list which are allowed to access the given path | Mandatory if url is set | \ |
+| zuu.routes.CUSTOMROUTE.protectedBy | User list which are allowed to access the given path | Mandatory when URL is set | \ |
 
 In this section, it is possible to define routing paths. Define a new route entry by appending the prefix with the desired path: `zuul.routing.newpath.url=http://example.com`.
 

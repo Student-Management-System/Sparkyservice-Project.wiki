@@ -17,6 +17,10 @@ springdoc.version = 0.2
 
 Anything which is marked as "OPTIONAL" can be fully removed from the properties file
 ```
+# Server
+server.port = 80
+spring.application.name = sparkyservice
+
 # Spring Database - MANDATORY
 spring.datasource.driver-class-name = org.postgresql.Driver
 spring.datasource.url = jdbc:postgresql://URL:5432/testdb
@@ -64,6 +68,10 @@ recovery.enabled = true
 recovery.user = user
 recovery.password = password
 ```
+# Server
+| Property | Description | Status | Default Value
+| --- | --- | --- | --- |
+| server.port | Port to listen on | Optional | 8080 |
 
 ### Spring Datasource
 | Property | Description | Status | Default Value

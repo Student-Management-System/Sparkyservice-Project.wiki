@@ -88,8 +88,10 @@ recovery.password = password
 | Property | Description | Status | Default Value
 | --- | --- | --- | --- |
 | recovery.enabled | Only a single memory user at a time is supported. | Boolean - Optional | false |
-| recovery.user | Username which will be in a `MEMORY` realm | Optional | user |
+| recovery.user | Username which will be the `MEMORY` realm with full permissions | Optional | user |
 | recovery.password | Password used for authentication | Mandatory when enabled | \ |
+
+Note: The recovery user can access all application functions. The password can't be overridden through the local database nor any other administrator can demote this user. After the first setup you probably want to promote other users to the admin state and disable the recovery user afterwards in the settings.   
 
 ### LDAP
 | Property | Description | Status | Default Value

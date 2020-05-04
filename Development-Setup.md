@@ -12,10 +12,7 @@ For version editing make use of mavens version plugin:
 
 	mvn versions:set -DnewVersion=2.50.1-SNAPSHOT
 	mvn versions:revert
-	mvn versions:commit
-
-
-> Currently this project is in alpha state and not ready to use. 
+	mvn versions:commit 
 
 ### IDE
 We aim to provide additional configuration files for eclipse. Until that, use the eclipse import or the maven eclipse goal manually:

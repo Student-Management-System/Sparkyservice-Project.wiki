@@ -49,3 +49,13 @@ keep-alive: timeout=60
 pragma: no-cache  
 vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers  x-content-type-options: nosniff  x-frame-options: DENY  x-xss-protection: 1; mode=block 
 ``` 
+
+# Procedurals
+If a service has it's own rights management or needs to know the login state of the user for other reasons, use the "verfiy" method from the `AuthenticationController` to verify the login state of the user in the backend. 
+
+Example steps: Assume a REST project with has a client and a *backend* which needs to use SparkyService as authentication provider. 
+
+1. Client authenticate against SparkyService.
+2. Client sends token to the backend.
+3. Backend uses the verify method to check if the client is successfully authenticated.
+4. Go ahead. At this point the backend knows that the user is logged in. 

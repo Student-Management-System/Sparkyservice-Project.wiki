@@ -59,3 +59,6 @@ Example steps: Assume a REST project with has a client and a *backend* which nee
 2. Client sends token to the backend.
 3. Backend uses the verify method to check if the client is successfully authenticated.
 4. Go ahead. At this point the backend knows that the user is logged in. 
+
+# Proxy/Routing
+When using the proxy of the services, the `Authorization-Proxy` header must be used for authentication. The `Authorization` header is reserved for the underlying service to be routed to. 

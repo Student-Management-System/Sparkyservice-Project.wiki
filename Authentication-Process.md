@@ -62,3 +62,4 @@ Example steps: Assume a REST project with has a client and a *backend* which nee
 
 # Proxy/Routing
 When using the proxy of the services, the `Authorization-Proxy` header must be used for authentication. The `Authorization` header is reserved for the underlying service to be routed to. 
+For more information see [[ Proxy ]]

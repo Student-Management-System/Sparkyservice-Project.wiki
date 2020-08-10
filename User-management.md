@@ -21,7 +21,7 @@ All user in all realms have their own settings.
 The `user-controller` is responsible for editing users. 
 
 ## Other
-*Expiration*:
+**Expiration**:
 The expiration time is set to 6 month by default but can be set to any valid date (without exact time). Expiration time is only available for users in the `LOCAL` realm.
 
 Example JSON entry:

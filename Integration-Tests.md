@@ -15,4 +15,4 @@ Class decorator
 To write an integration test use `@IntegrationTest` (net.ssehub.sparkyservice.api.testconf.IntegrationTest) as method decorator. 
 
 # Database
-To use a real database via docker, the class must extends `AbstractContainerTestDatabase". 
+To use a real database via docker, the class must extends `AbstractContainerTestDatabase`. 

@@ -16,3 +16,7 @@ To write an integration test use `@IntegrationTest` (net.ssehub.sparkyservice.ap
 
 # Database
 To use a real database via docker, the class must extends `AbstractContainerTestDatabase`. 
+A `postgresql` container is started before each test. 
+In order to use this feature Docker must be installed.
+
+Example command for ubuntu: `apt install docker` 

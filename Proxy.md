@@ -12,16 +12,12 @@ zuul.routes.CUSTOMROUTE.url = https://google.com
 Replace CUSTOMROUTE with the desired route. `https://google.com`will be accessible under this path. For example `example.com/customroute/` will proxy the request to google.com. 
 
 ### 2. Setup accounts
-Theoretically all user accounts can be used in step 3 for ACL but it is recommended to use "SERVICE" accounts. 
+Theoretically all user accounts can be used in step 3 for ACL but it is recommended to use "SERVICE" accounts according to [[ User management ]]: 
 - Set role of an account to `SERVICE` 
 - Authenticate one time to get the JWT token
     - This token has the same validity as the whole account
     - There is no limit of possible tokens
-- Safe a generated token
-
-To lock a generated JWT token, set the desired token as payload in the account settings or disable the account to lock all tokens.
-
-WARNING: When disabling an account, DO NOT delete the database entry. Currently the lock is done through account settings and when these aren't present, all generated JWT tokens will be valid again until they expire (which depends on the configured account validity). 
+- Safe a generated token and use this for authentication later
 
 ### 3. Define ACL
 

@@ -1,24 +1,36 @@
-## Information
+# Information
 
-### Realms
+## Realms
 - LDAP : External users without password
 - LOCAL : Users which are only in the local database
 - MEMORY : Demoted user state
 
-### Roles 
+## Roles 
 - DEFAULT
 - ADMIN
 - SERVICES
 
-### Password
+
+## Password
 Currently only bcrypt is used as hash algorithm. 
 The password must contain....
 
-### Settings
+## Settings
 All user in all realms have their own settings. 
 
-## Editing
+# Setup
+## Service Accounts
+Service accounts are mainly for services which should have persistent access to a specific resource. 
+They can generate persistent JWT tokens in order to authorize without the need to renew the token after 24 hours. 
+To disable a issued token, put it in the payload in the profile settings of the user. (currently only a single token can be disabled at the time. Wildcards are possible). 
+
+The default expiration date of an issued token is the same as the accounts expiration. When the account is set to never expire (expiration date is empty), the JWT token will expire after 10 years. 
+
+Change the role to `UserRole.SERVICE` to change the type of that account.
+
+# Editing
 The `user-controller` is responsible for editing users. 
+
 
 ## Other
 **Expiration**:

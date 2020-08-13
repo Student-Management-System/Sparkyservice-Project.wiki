@@ -28,6 +28,8 @@ The default expiration date of an issued token is the same as the accounts expir
 
 Change the role to `UserRole.SERVICE` to change the type of that account.
 
+WARNING: When disabling an account, DO NOT delete the database entry. Currently the lock is done through account settings and when these aren't present, all generated JWT tokens will be valid again until they expire (which depends on the configured account validity). 
+
 # Editing
 The `user-controller` is responsible for editing users. 
 

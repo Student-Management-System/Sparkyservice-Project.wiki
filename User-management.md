@@ -27,7 +27,7 @@ Currently only bcrypt is used as hash algorithm.
 The password must contain....
 
 ## Settings
-All user in all realms have their own settings. 
+All user in all realms have their own settings except users from `MEMORY`. Technically they have settings, but they'll never written to a persistent location since all their information are loaded during startup.
 
 # Editing
 The `user-controller` is responsible for editing users. 

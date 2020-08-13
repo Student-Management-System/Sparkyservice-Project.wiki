@@ -5,21 +5,13 @@
 - LOCAL : Users which are only in the local database
 - MEMORY : Demoted user state
 
-## Roles 
+## Permission Roles 
+Users from all realms can be a member *one* of one permission role at the same time: 
 - DEFAULT
 - ADMIN
 - SERVICES
 
-
-## Password
-Currently only bcrypt is used as hash algorithm. 
-The password must contain....
-
-## Settings
-All user in all realms have their own settings. 
-
-# Setup
-## Service Accounts
+### Service Accounts
 Service accounts are mainly for services which should have persistent access to a specific resource. 
 They can generate persistent JWT tokens in order to authorize without the need to renew the token after 24 hours. 
 To disable a issued token, put it in the payload in the profile settings of the user. (currently only a single token can be disabled at the time. Wildcards are possible). 
@@ -29,6 +21,13 @@ The default expiration date of an issued token is the same as the accounts expir
 Change the role to `UserRole.SERVICE` to change the type of that account.
 
 WARNING: When disabling an account, DO NOT delete the database entry. Currently the lock is done through account settings and when these aren't present, all generated JWT tokens will be valid again until they expire (which depends on the configured account validity). 
+
+## Password
+Currently only bcrypt is used as hash algorithm. 
+The password must contain....
+
+## Settings
+All user in all realms have their own settings. 
 
 # Editing
 The `user-controller` is responsible for editing users. 

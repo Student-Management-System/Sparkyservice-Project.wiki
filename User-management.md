@@ -47,7 +47,8 @@ Example JSON entry:
 }
 ```
 Summary:
-- Is null when non-admin users invokes the query
-- Can be set to null through edit, leads to no expiration time
-- When set to null during creation, the account expires in 6 month
+- Is always `null` when non-admin users invokes a a query
+- Can only be modified through admins
+- Can be set to `null` through edit, leads to no expiration time
+- When set to `null` during creation, the account expires in 6 month
 - only for `@LOCAL` users

@@ -33,7 +33,7 @@ All user in all realms have their own settings except users from `MEMORY`. Techn
 The `user-controller` is responsible for editing users. 
 
 ## Values
-### Expiration
+### Expiration (admin)
 
 The expiration time is set to 6 month by default but can be set to any valid date (without exact time).
 Expiration time is only available for users in the `LOCAL` realm.
@@ -52,7 +52,7 @@ Summary:
 - When set to `null` during creation, the account expires in 6 month
 - only for `@LOCAL` users
 
-### Payload
+### Payload (admin)
 Any `Text` can be stored in a users payload. The payload is only visible for admin users and is always null when a non-admin user invokes a query. 
 
 Sepcial cases: 

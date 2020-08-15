@@ -32,9 +32,8 @@ All user in all realms have their own settings except users from `MEMORY`. Techn
 # Editing
 The `user-controller` is responsible for editing users. 
 
-
-## Other
-**Expiration**:
+## Values
+### Expiration
 
 The expiration time is set to 6 month by default but can be set to any valid date (without exact time).
 Expiration time is only available for users in the `LOCAL` realm.
@@ -52,3 +51,9 @@ Summary:
 - Can be set to `null` through edit, leads to no expiration time
 - When set to `null` during creation, the account expires in 6 month
 - only for `@LOCAL` users
+
+### Payload
+Any `Text` can be stored in a users payload. The payload is only visible for admin users and is always null when a non-admin user invokes a query. 
+
+Sepcial cases: 
+When a user has a the role `SERVICE` the payload defines all blocked JWT token of this user. *Currently only a single token at a time is supported.*

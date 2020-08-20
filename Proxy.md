@@ -28,6 +28,9 @@ zuul.routes.CUSTOMROUTE.acl = test1@LDAP, service2@LOCAL
 ```
 Only the "service" from "LOCAL" and "test1" from "LDAP" are allowed to access now.
 
+- When no ACL field is set, no authentication is required. 
+- When ACL is set to "none", no authentication is required.
+
 # Usage
 
 ### 1. Authentication

@@ -109,12 +109,12 @@ Note: The recovery user can access all application functions. The password can't
 | Property | Description | Status | Default Value
 | --- | --- | --- | --- |
 | zuul.routes._CUSTOMROUTE_.url | Defines a new route. `/customroute` is route to the given value | Optional | \ |   
-| zuu.routes._CUSTOMROUTE_.acl | User list which are allowed to access the given path (here: `/customroute/**`) | Mandatory when URL is set | \ |
+| zuu.routes._CUSTOMROUTE_.acl | User list which are allowed to access the given path (here: `/customroute/**`) | Optional | "none" |
 
 ### Response with `URL`
 In this section, it is possible to define routing paths. Define a new route entry by appending the prefix with the desired path: `zuul.routing.newpath.url=http://example.com`.
 
-Through this, all connections from "thisproject.com/newpath" will be redirected to "example.com". This only works with a working protection setting.
+Through this, all connections from "thisproject.com/newpath" will be redirected to "example.com".
 
 To forward a request inside the same project (/web server) use the `forward:` modifier. Example:
 
@@ -139,6 +139,7 @@ Supported options are:
 - `none`
 - `<name>@<realm>`
 - Or just an empty setting. 
+- No setting
 
 ### JWT
 | Property | Description | Status | Default Value

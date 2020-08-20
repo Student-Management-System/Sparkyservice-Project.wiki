@@ -24,7 +24,7 @@ Theoretically all user accounts can be used in step 3 for ACL but it is recommen
 The proxy can protect specific paths and only redirect allowed users. An user must be a user as described in [[ User management ]]. A single user must set in the following format:  `username`@`usersRealm` 
 
 ```
-zuul.routes.CUSTOMROUTE.protectedBy = test1@LDAP, service2@LOCAL
+zuul.routes.CUSTOMROUTE.acl = test1@LDAP, service2@LOCAL
 ```
 Only the "service" from "LOCAL" and "test1" from "LDAP" are allowed to access now.
 

@@ -30,3 +30,8 @@ spring.datasource.password=<automatic>
 spring.jpa.show-sql = false
 spring.jpa.hibernate.ddl-auto = create
 ```
+
+## Used Ports
+During integration tests, the following ports are used:
+
+- 1080 on 127.0.0.1 for a mocked http server

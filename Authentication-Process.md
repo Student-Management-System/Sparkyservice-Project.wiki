@@ -17,7 +17,6 @@ We provide different kind of user realms.
 1. In Memory:  set which only exists inside the application memory. Editing and database operations aren't possible 
 
 2. Local: User can be created locally. They have their own password (BCRYPT Hashed) which is used for authentication
-> Caution: When using LDAP realm to authenticate a user, no trimming is done. The username is directly forwarding to the corresponding LDAP server without any modifications.
 
 3. LDAP: Users are provided by an external provider. The connection is established via the LDAP protocol. On the first login users will be cached to our own database. They won't have password objects trying to change password via any controller won't have any effect. Changing settings (which are stored in the local database) are possible. 
 

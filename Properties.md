@@ -1,3 +1,5 @@
+**WORK IN PROGRESS: This site is not ready for Sparkyservice v2.**
+
 Note: The application must be restarted after changes are made.  
 
 # application.properties
@@ -6,6 +8,7 @@ Note: The application must be restarted after changes are made.
 Decides which settings profile should be used and it provides some necessary properties which are set during development
 
 **Example**: 
+
 
 ```
 spring.profiles.active=release
@@ -17,57 +20,36 @@ springdoc.version = 0.2
 
 Anything which is marked as "OPTIONAL" can be fully removed from the properties file
 ```
-# Server
-server.port = 80
-spring.application.name = sparkyservice
+# MANDATORY
+db:
+   name:
+   addr:
+   user:
+   password: 
+jwt:
+   secret: SECRET
 
-# Spring Database - MANDATORY
-spring.datasource.driver-class-name = org.postgresql.Driver
-spring.datasource.url = jdbc:postgresql://URL:5432/testdb
-spring.datasource.username = test
-spring.datasource.password = test
-spring.datasource.continueOnError = true
-spring.jpa.database-platform = org.hibernate.dialect.PostgreSQLDialect
-spring.jpa.hibernate.ddl-auto = create
-spring.jpa.properties.show-sql = false
-spring.jpa.properties.connection.pool_size = 5
-
-# Zuul Routing - MANDATORY / OPTIONAL
-zuul.routes.stmgmt.url=http://147.172.178.30:3000
-zuul.routes.stmgmt.protectedBy = none
-ribbon.eureka.enabled=false # MANDATORY
-
-# Logging - OPTIONAL
-debug=false
-logging.level.root = INFO
-logging.level.org.springframework.web = INFO
-logging.level.org.hibernate = ERROR
-logging.level.net.ssehub.sparkyservice = DEBUG
-logging.level.org.springframework=ERROR
-	
-# LDAP - OPTIONAL
-ldap.enabled = true
-ldap.ad = false
-ldap.urls= ldap://ldap.forumsys.com:389/
-ldap.base.dn = dc=example,dc=com
-ldap.domain = example.com
-ldap.username = cn=read-only-admin,dc=example,dc=com
-ldap.password = password
-ldap.user.dn.pattern = uid={0}
-
-# JWT - MANDATORY
-jwt.secret = k3l2j4ljsy89/()213kjlA?#DAS"§31fdskj23&$%$(jkdasjldkj329)))jdskajf
-jwt.header = Authorization
-jwt.prefix = Bearer
-jwt.type = JWT
-jwt.issuer = sparkyservice-api
-jwt.audience = sparkyservice-app
-
-# inMemory - OPTIONAL
-recovery.enabled = true
-recovery.user = user
-recovery.password = password
+# OPTIONAL
+server:
+   port: 80
+zuul:
+   routes:
+      stmgmt:
+         url: URL
+         acl: none
+recovery:
+   enaled: false
+   password: PASSWORD
+   user: adminuser
+ldap:
+   enabled: false
+   ad: true
+   basedn: null
+   url: null
+   userdn: null
+debug: false
 ```
+
 # Server
 | Property | Description | Status | Default Value
 | --- | --- | --- | --- |
@@ -94,16 +76,19 @@ recovery.password = password
 Note: The recovery user can access all application functions. The password can't be overridden through the local database nor any other administrator can demote this user. After the first setup you probably want to promote other users to the admin state and disable the recovery user afterwards in the settings.   
 
 ### LDAP
+Sparkyservice (v2) supports only ActiveDirectory LDAP connections.
 | Property | Description | Status | Default Value
 | --- | --- | --- | --- |
-| ldap.ad | Describes the underlying LDAP implementation. It should be true when Windows Active Directories are used | Optional | false |
-| lda.urls | LDAP URL | Mandatory when LDAP enabled | \ |
-| ldap.domain | LDAP full domain | Only used when ldap.ad is true | \ |
+| ldap.ad | Describes the underlying LDAP implementation. It should be true when Windows Active Directories (AD) are used. | Optional | false |
+| ldap.basedn | Search basedn gives the domains of the user (dc=example,dc=org). Must be a normal domain when used with AD enabled (example.org) | Mandatory when AD is used | Mandatory | \ |
+| lda.url | Full LDAP Connection URL with port (ldap://IP:PORT) | Mandatory | \ |
+| ldap.userdn | Bind DN or User. Can be used to authenticate at the LDAP server | Optional | \ |
+
+Unused configuration values:
+| Property | Description | Status | Default Value
+| --- | --- | --- | --- |
 | ldap.username | Currently not used with AD | Optional | \ |
 | ldap.password | Currently not used with AD | Optional | \ |
-| ldap.user.dn.pattern | LDAP search pattern | Optional | \ |
-| ldap.base.dn | | Mandatory when ldap.ad is false | \ |
-
 
 ### Zuul Routing
 | Property | Description | Status | Default Value
